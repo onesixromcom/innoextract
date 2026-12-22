@@ -1,0 +1,12 @@
+.gradle/
+build/
+app/.cxx/
+local.properties
+.idea/
+*.iml
+.kotlin/
+*.jks
+*.keystore
+
+# Native dependencies, fetched by fetch-third-party.sh
+third_party/

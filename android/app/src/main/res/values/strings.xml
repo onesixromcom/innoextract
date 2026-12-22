@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InnoExtract</string>
+    <string name="installer">Inno Setup installer (.exe)</string>
+    <string name="installer_hint">/storage/emulated/0/Download/setup.exe</string>
+    <string name="output_dir">Output folder</string>
+    <string name="output_hint">Defaults to a folder next to the installer</string>
+    <string name="browse">Browse</string>
+    <string name="language_hint">Language (optional)</string>
+    <string name="password_hint">Password (optional)</string>
+    <string name="lowercase">Lower-case names</string>
+    <string name="gog">GOG extras (.bin)</string>
+    <string name="action_info">Info</string>
+    <string name="action_list">List</string>
+    <string name="action_test">Test</string>
+    <string name="action_extract">Extract</string>
+    <string name="cancel">Cancel</string>
+    <string name="permission_needed">InnoExtract needs \"All files access\" to read installers and write extracted files. Tap here to grant it.</string>
+    <string name="select_folder">Use this folder</string>
+    <string name="new_folder">New folder</string>
+</resources>
