@@ -88,6 +88,7 @@ list(FILTER INNO_SOURCES EXCLUDE REGEX "/src/cli/main\\.cpp$")   # replaced by t
 list(FILTER INNO_SOURCES EXCLUDE REGEX "/src/cli/debug\\.cpp$")  # DEBUG builds only
 list(FILTER INNO_SOURCES EXCLUDE REGEX "/src/util/windows\\.cpp$")
 list(FILTER INNO_SOURCES EXCLUDE REGEX "/src/util/test\\.cpp$")      # unit test harness
+list(FILTER INNO_SOURCES EXCLUDE REGEX "_test\\.cpp$")                # unit tests
 
 add_library(innoextract SHARED
 	${INNO_SOURCES}

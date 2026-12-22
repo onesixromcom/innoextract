@@ -4,7 +4,7 @@
 
 const char innoextract_name[] = "innoextract";
 const char innoextract_version[] = "innoextract 1.10-dev (Android)";
-const char innosetup_versions[] = "Inno Setup 1.2.10 to 6.3.3";
+const char innosetup_versions[] = "Inno Setup 1.2.10 to 7.1.0";
 const char innoextract_bugs[] = "https://innoextract.constexpr.org/issues";
 const char innoextract_copyright[] = "Copyright (C) 2011-2024 Daniel Scharrer";
 const char innoextract_license[] =
