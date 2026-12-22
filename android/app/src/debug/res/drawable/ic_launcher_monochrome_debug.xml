@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon (monochrome) layer for debug builds: ic_launcher_monochrome with the DEV ribbon.
+     Everything is tinted one colour, so the box is shortened to leave a gap above the ribbon
+     and the letters are cut out of the ribbon (evenOdd) instead of drawn on top of it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- box (shortened) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M34,50 L74,50 L74,62 L34,62 Z" />
+    <!-- lid -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M30,40 L78,40 L78,47 L30,47 Z" />
+    <!-- arrow out of the box -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,22 L66,34 L58,34 L58,37 L50,37 L50,34 L42,34 Z" />
+    <!-- ribbon with D, E, V cut out -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M0,65 H108 V81 H0 Z
+            M40.5,68.5 H44 A4.5,4.5 0 0 1 44,77.5 H40.5 Z
+            M42.5,70.5 H44 A2.5,2.5 0 0 1 44,75.5 H42.5 Z
+            M50,68.5 H57 V70.5 H52 V72 H56 V74 H52 V75.5 H57 V77.5 H50 Z
+            M58.4,69.5 H60.6 L63,74.3 L65.4,69.5 H67.6 L63.6,77.5 H62.4 Z" />
+</vector>
