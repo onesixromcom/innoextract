@@ -15,7 +15,7 @@ android {
         minSdk = 26
         targetSdk = 35
         // Follows upstream innoextract (1.10-dev); must stay purely numeric for versionCode.
-        versionName = "1.10.0"
+        versionName = "2.0.0"
         versionCode = versionName!!.split(".").fold(0) { code, part -> code * 100 + part.toInt() }
         base.archivesName = "$applicationId-v.$versionName"
 

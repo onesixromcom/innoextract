@@ -14,7 +14,8 @@ upstream and update this table.
 
 ## Android build notes
 
-- `android/app/src/main/cpp/release.cpp` duplicates the strings from `VERSION`/`LICENSE`
-  (upstream generates them with CMake). Update it when `VERSION` changes.
+- The app version is set only in `android/app/build.gradle.kts` (`versionName`); the innoextract
+  version and supported Inno Setup range are generated from `VERSION` by upstream's
+  `cmake/VersionString.cmake`, as in the desktop build.
 - `android/app/src/main/cpp/CMakeLists.txt` globs `src/**/*.cpp`; new upstream sources are picked up
   automatically, test sources (`util/test.cpp`, `*_test.cpp`) and `cli/main.cpp` are excluded.

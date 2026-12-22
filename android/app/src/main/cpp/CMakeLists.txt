@@ -90,9 +90,17 @@ list(FILTER INNO_SOURCES EXCLUDE REGEX "/src/util/windows\\.cpp$")
 list(FILTER INNO_SOURCES EXCLUDE REGEX "/src/util/test\\.cpp$")      # unit test harness
 list(FILTER INNO_SOURCES EXCLUDE REGEX "_test\\.cpp$")                # unit tests
 
+# release.cpp (innoextract version, supported Inno Setup versions, license) is generated from
+# VERSION and LICENSE by upstream's own script, exactly like the desktop build.
+# The app's version lives only in app/build.gradle.kts (versionName).
+include(${INNO_ROOT}/cmake/VersionString.cmake)
+set(RELEASE_FILE "${CMAKE_CURRENT_BINARY_DIR}/release.cpp")
+version_file("${INNO_ROOT}/src/release.cpp.in" "${RELEASE_FILE}"
+	"VERSION;${INNO_ROOT}/VERSION;LICENSE;${INNO_ROOT}/LICENSE" "${INNO_ROOT}/.git")
+
 add_library(innoextract SHARED
 	${INNO_SOURCES}
-	${CMAKE_CURRENT_SOURCE_DIR}/release.cpp
+	${RELEASE_FILE}
 	${CMAKE_CURRENT_SOURCE_DIR}/innoextract_jni.cpp
 )
 target_include_directories(innoextract PRIVATE

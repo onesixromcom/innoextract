@@ -105,7 +105,10 @@ class MainActivity : Activity() {
         }
         permissionWarning.setOnClickListener { requestStoragePermission() }
 
-        appendLog(NativeLib.version() + "\n\n")
+        // App version comes from versionName (+ "-dev" for debug) in app/build.gradle.kts,
+        // the innoextract version from the VERSION file (compiled into the native library).
+        val appVersion = packageManager.getPackageInfo(packageName, 0).versionName
+        appendLog("${getString(R.string.app_name)} $appVersion\n${NativeLib.version()}\n\n")
         flushToUi()
     }
 

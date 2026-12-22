@@ -201,7 +201,8 @@ struct output_redirect {
 
 extern "C" JNIEXPORT jstring JNICALL
 Java_org_innoextract_android_NativeLib_version(JNIEnv * env, jclass) {
-	std::string version = std::string(innoextract_version) + "\n" + innosetup_versions;
+	std::string version = std::string(innoextract_name) + " " + innoextract_version + "\n"
+	                      + innosetup_versions;
 	return new_utf8_string(env, version);
 }
 
