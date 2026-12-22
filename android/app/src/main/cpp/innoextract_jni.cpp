@@ -206,6 +206,28 @@ Java_org_innoextract_android_NativeLib_version(JNIEnv * env, jclass) {
 	return new_utf8_string(env, version);
 }
 
+/*!
+ * Release information generated from upstream's VERSION and LICENSE files:
+ * { name, version, supported Inno Setup versions, copyright line, license text, bug tracker }
+ */
+extern "C" JNIEXPORT jobjectArray JNICALL
+Java_org_innoextract_android_NativeLib_releaseInfoNative(JNIEnv * env, jclass) {
+	const char * const fields[] = {
+		innoextract_name, innoextract_version, innosetup_versions,
+		innoextract_copyright, innoextract_license, innoextract_bugs,
+	};
+	const jsize count = jsize(sizeof(fields) / sizeof(*fields));
+	jclass string_class = env->FindClass("java/lang/String");
+	jobjectArray result = env->NewObjectArray(count, string_class, NULL);
+	for(jsize i = 0; i < count; i++) {
+		jstring value = new_utf8_string(env, fields[i]);
+		env->SetObjectArrayElement(result, i, value);
+		env->DeleteLocalRef(value);
+	}
+	env->DeleteLocalRef(string_class);
+	return result;
+}
+
 extern "C" JNIEXPORT void JNICALL
 Java_org_innoextract_android_NativeLib_cancel(JNIEnv *, jclass) {
 	g_cancel.store(true);

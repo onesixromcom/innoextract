@@ -12,6 +12,11 @@ import android.os.Environment
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.text.Html
+import android.text.TextUtils
+import android.text.method.LinkMovementMethod
+import android.view.Menu
+import android.view.MenuItem
 import android.view.View
 import android.view.WindowManager
 import android.widget.Button
@@ -123,6 +128,69 @@ class MainActivity : Activity() {
             .putString(PREF_INSTALLER, installerPath.text.toString())
             .putString(PREF_OUTPUT, outputPath.text.toString())
             .apply()
+    }
+
+    // ------------------------------------------------------------------ about
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.main, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == R.id.about) {
+            showAbout()
+            return true
+        }
+        return super.onOptionsItemSelected(item)
+    }
+
+    private fun showAbout() {
+        val info = NativeLib.releaseInfo()
+        val appVersion = packageManager.getPackageInfo(packageName, 0).versionName
+        fun esc(text: String) = TextUtils.htmlEncode(text)
+        fun link(url: String) = "<a href=\"$url\">${esc(url)}</a>"
+
+        val html = """
+            <b>${esc(getString(R.string.app_name))}</b> $appVersion<br>
+            Android app for extracting Inno Setup installers.<br>
+            Source: ${link(APP_SOURCE_URL)}
+            <br><br>
+            <b>Powered by ${esc(info.name)}</b> ${esc(info.version)}<br>
+            ${esc(info.innoSetupVersions)}<br><br>
+            Original author: <b>Daniel Scharrer</b><br>
+            Website: ${link("https://constexpr.org/innoextract/")}<br>
+            Source: ${link("https://github.com/dscharrer/innoextract")}<br>
+            Bug tracker: ${link(info.bugTracker)}<br><br>
+            This app uses a modified version of innoextract: Android integration
+            (progress reporting) and support for Inno Setup formats through 7.1.0
+            by mplabsorg (${link("https://github.com/dscharrer/innoextract/pull/219")}).
+            Please report problems with this app here, not to the original author.
+            <br><br>
+            <b>License</b><br>
+            ${esc(info.copyright)}<br><br>
+            <small>${esc(info.license.trim()).replace("\n", "<br>")}</small>
+            <br><br>
+            <b>Third-party libraries</b><br>
+            Boost &#8212; Boost Software License 1.0<br>
+            bzip2 &#8212; &#169; Julian Seward, BSD-style license<br>
+            XZ Utils (liblzma) &#8212; BSD Zero Clause License<br>
+            zlib &#8212; zlib license (Android system library)
+        """.trimIndent()
+
+        val padding = (20 * resources.displayMetrics.density).toInt()
+        val text = TextView(this).apply {
+            this.text = Html.fromHtml(html, Html.FROM_HTML_MODE_LEGACY)
+            movementMethod = LinkMovementMethod.getInstance()
+            setTextIsSelectable(false)
+            setPadding(padding, padding / 2, padding, padding / 2)
+            textSize = 14f
+        }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.about)
+            .setView(ScrollView(this).apply { addView(text) })
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
     }
 
     // ------------------------------------------------------------------ running innoextract
@@ -409,6 +477,7 @@ class MainActivity : Activity() {
     }
 
     companion object {
+        private const val APP_SOURCE_URL = "https://github.com/onesixromcom/innoextract"
         private const val UI_FLUSH_MS = 150L
         private const val MAX_LOG_CHARS = 400_000
         private const val REQUEST_STORAGE = 1

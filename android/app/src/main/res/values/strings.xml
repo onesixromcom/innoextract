@@ -18,4 +18,5 @@
     <string name="permission_needed">InnoExtract needs \"All files access\" to read installers and write extracted files. Tap here to grant it.</string>
     <string name="select_folder">Use this folder</string>
     <string name="new_folder">New folder</string>
+    <string name="about">About</string>
 </resources>

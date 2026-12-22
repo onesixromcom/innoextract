@@ -26,6 +26,21 @@ object NativeLib {
     @JvmStatic
     external fun version(): String
 
+    /** Generated from upstream's VERSION and LICENSE files (see innoextract_jni.cpp). */
+    class ReleaseInfo(
+        val name: String,
+        val version: String,
+        val innoSetupVersions: String,
+        val copyright: String,
+        val license: String,
+        val bugTracker: String,
+    )
+
+    fun releaseInfo(): ReleaseInfo = releaseInfoNative().let { ReleaseInfo(it[0], it[1], it[2], it[3], it[4], it[5]) }
+
+    @JvmStatic
+    private external fun releaseInfoNative(): Array<String>
+
     /** Requests the running [run] call to stop at the next progress update. */
     @JvmStatic
     external fun cancel()
