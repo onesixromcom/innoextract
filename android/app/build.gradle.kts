@@ -63,7 +63,8 @@ android {
     externalNativeBuild {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
-            version = "3.31.9"
+            // No pinned version: locally cmake.dir in local.properties picks the system CMake,
+            // on CI the Android SDK's default CMake is installed automatically.
         }
     }
 
