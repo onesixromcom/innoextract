@@ -211,14 +211,21 @@ static int get_screen_width() {
 
 static bool progress_cleared = true;
 
+progress_hook_fn progress_hook = NULL;
+
 void progress::clear(ClearMode mode) {
-	
+
 	if(!show_progress) {
 		return;
 	}
-	
+
 	progress_cleared = true;
-	
+
+	if(progress_hook) {
+		(void)mode;
+		return;
+	}
+
 	#if defined(_WIN32)
 	
 	if(mode == FastClear) {
@@ -268,13 +275,19 @@ void progress::show(float value, const std::string & label) {
 	if(!show_progress) {
 		return;
 	}
-	
+
+	if(progress_hook) {
+		progress_cleared = false;
+		progress_hook(value, label);
+		return;
+	}
+
 	clear(FastClear);
-	
+
 	int width = get_screen_width();
-	
+
 	std::ios_base::fmtflags flags = std::cout.flags();
-	
+
 	int progress_length = width - int(label.length()) - 6 - 2 - 2 - 1;
 	
 	if(progress_length > 10) {
@@ -307,13 +320,19 @@ void progress::show_unbounded(float value, const std::string & label) {
 	if(!show_progress) {
 		return;
 	}
-	
+
+	if(progress_hook) {
+		progress_cleared = false;
+		progress_hook(-1.f, label);
+		return;
+	}
+
 	clear(FastClear);
-	
+
 	int width = get_screen_width();
-	
+
 	std::ios_base::fmtflags flags = std::cout.flags();
-	
+
 	int progress_length = width - int(label.length()) - 2 - 2 - 6;
 	
 	if(progress_length > 10) {

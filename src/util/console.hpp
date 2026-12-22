@@ -96,8 +96,17 @@ enum ClearMode {
 };
 
 //! A text-based progress bar for terminals.
+/*!
+ * Optional hook for embedding (e.g. the Android app): when set, progress updates are passed
+ * to this function instead of being drawn on the terminal.
+ * value is in [0, 1] for bounded progress or negative for unbounded progress.
+ * The hook may throw to abort the current operation.
+ */
+typedef void (*progress_hook_fn)(float value, const std::string & label);
+extern progress_hook_fn progress_hook;
+
 class progress {
-	
+
 	boost::uint64_t max;
 	boost::uint64_t value;
 	bool show_rate;
