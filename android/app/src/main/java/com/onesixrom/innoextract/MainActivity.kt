@@ -1,4 +1,4 @@
-package org.innoextract.android
+package com.onesixrom.innoextract
 
 import android.Manifest
 import android.app.Activity

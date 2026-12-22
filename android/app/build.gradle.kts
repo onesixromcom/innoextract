@@ -6,12 +6,12 @@ plugins {
 }
 
 android {
-    namespace = "org.innoextract.android"
+    namespace = "com.onesixrom.innoextract"
     compileSdk = 35
     ndkVersion = "28.2.13676358"
 
     defaultConfig {
-        applicationId = "org.innoextract.android"
+        applicationId = "com.onesixrom.innoextract"
         minSdk = 26
         targetSdk = 35
         // Follows upstream innoextract (1.10-dev); must stay purely numeric for versionCode.

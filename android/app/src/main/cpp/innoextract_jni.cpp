@@ -200,7 +200,7 @@ struct output_redirect {
 } // anonymous namespace
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_org_innoextract_android_NativeLib_version(JNIEnv * env, jclass) {
+Java_com_onesixrom_innoextract_NativeLib_version(JNIEnv * env, jclass) {
 	std::string version = std::string(innoextract_name) + " " + innoextract_version + "\n"
 	                      + innosetup_versions;
 	return new_utf8_string(env, version);
@@ -211,7 +211,7 @@ Java_org_innoextract_android_NativeLib_version(JNIEnv * env, jclass) {
  * { name, version, supported Inno Setup versions, copyright line, license text, bug tracker }
  */
 extern "C" JNIEXPORT jobjectArray JNICALL
-Java_org_innoextract_android_NativeLib_releaseInfoNative(JNIEnv * env, jclass) {
+Java_com_onesixrom_innoextract_NativeLib_releaseInfoNative(JNIEnv * env, jclass) {
 	const char * const fields[] = {
 		innoextract_name, innoextract_version, innosetup_versions,
 		innoextract_copyright, innoextract_license, innoextract_bugs,
@@ -229,12 +229,12 @@ Java_org_innoextract_android_NativeLib_releaseInfoNative(JNIEnv * env, jclass) {
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_org_innoextract_android_NativeLib_cancel(JNIEnv *, jclass) {
+Java_com_onesixrom_innoextract_NativeLib_cancel(JNIEnv *, jclass) {
 	g_cancel.store(true);
 }
 
 extern "C" JNIEXPORT jint JNICALL
-Java_org_innoextract_android_NativeLib_run(JNIEnv * env, jclass,
+Java_com_onesixrom_innoextract_NativeLib_run(JNIEnv * env, jclass,
                                            jstring jinstaller, jstring joutput_dir, jint mode,
                                            jboolean lowercase, jstring jlanguage,
                                            jstring jpassword, jboolean gog, jobject callback) {

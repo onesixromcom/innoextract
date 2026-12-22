@@ -1,4 +1,4 @@
-package org.innoextract.android
+package com.onesixrom.innoextract
 
 /** Thin wrapper around the innoextract JNI library (app/src/main/cpp/innoextract_jni.cpp). */
 object NativeLib {
